@@ -1,8 +1,25 @@
 运行模拟需要输入程序的指令 Trace 和访存 Trace 文件，这些文件按照一定目录结构保存在一个 Trace 顶层目录下。项目提供了 python 脚本来采集并生成这样的目录结构。
 
-## 采集脚本
+## 编译 NVBit Tracing Tool
 
-项目提供了一个 Python 脚本来方便采集程序 Trace，运行命令如下：
+```shell
+cd tracing_tool
+make
+```
+
+编译会产生 `tracer-1.5.5.so` 文件，对单个应用 Tracing 方法：
+
+```shell
+export ENV_TRACING_LEVEL=2
+export LD_PRELOAD=/staff/fyyuan/repo/PPT-GPU/tracing_tool/tracer-1.5.5.so
+/staff/fyyuan/repo/GPGPUs-Workloads/bin/11.0/release/b+tree-rodinia-3.1 file ./data/mil.txt command ./data/command.txt
+```
+
+- `ENV_TRACING_LEVEL` 控制产生的内存 Trace 是线程块级别，还是 sm 级别，默认 2 是线程块级别，详见 `tracer.cu:nvbit_at_init`。
+
+## 批量采集脚本
+
+项目提供了一个 Python 脚本来方便采集程序 Trace，运行命令如下。更多请参考 `run_helper.sh` 中的 `run_trace` 函数
 ```shell
 export apps_yaml=${ppt_gpu_dir}/scripts/apps/define-all-apps.yml
 
