@@ -20,4 +20,4 @@ Welcome to the ppt-gpu-subcore wiki!
 - 使用 run_helper.sh, env_jobs.sh, run_DSE.sh 等，自动按照流程运行脚本，完成所需功能
 
 
-**快速上手请参考** [quick-start](quick-start.md)
+**快速上手请参考** [quick-start](https://github.com/TheRainstorm/ppt-gpu-subcore/wiki/quick-start)
